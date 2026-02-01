@@ -1,0 +1,62 @@
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Backend (Go)
+backend/uploads/
+backend/server
+backend/*.exe
+backend/*.o
+backend/*.test
+backend/*.out
+
+# OpenCV Service (Python)
+opencv-service/__pycache__/
+opencv-service/*.pyc
+opencv-service/*.pyo
+opencv-service/*.pyd
+opencv-service/.venv/
+opencv-service/venv/
+opencv-service/env/
+opencv-service/*.egg-info/
+opencv-service/.pytest_cache/
+
+# Logs
+*.log
+logs/
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+
+# Build artifacts
+dist/
+build/
+
+# Frontend (React/Vite)
+frontend/anime-camera/node_modules/
+frontend/anime-camera/dist/
+frontend/anime-camera/.vite/
+frontend/anime-camera/coverage/
+frontend/anime-camera/.turbo/
+frontend/anime-camera/.eslintcache
+frontend/anime-camera/*.tsbuildinfo
+
+CLAUDE.md
+node_modules/

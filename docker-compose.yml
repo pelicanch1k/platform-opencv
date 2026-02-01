@@ -1,0 +1,20 @@
+services:
+  frontend:
+    build:
+      context: ./frontend/anime-camera
+      args:
+        VITE_API_URL: /api
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    environment:
+      - OPENCV_SERVICE_URL=http://opencv-service:5000
+    depends_on:
+      - opencv-service
+
+  opencv-service:
+    build: ./opencv-service

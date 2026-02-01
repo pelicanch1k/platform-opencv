@@ -1,15 +1,17 @@
 import { useState, useRef, useEffect } from 'react';
 import { Camera, Upload, X, RefreshCw } from 'lucide-react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+
 export default function AnimeCameraApp() {
-  const [stream, setStream] = useState(null);
-  const [capturedImage, setCapturedImage] = useState(null);
-  const [processedImage, setProcessedImage] = useState(null);
+  const [stream, setStream] = useState<MediaStream | null>(null);
+  const [capturedImage, setCapturedImage] = useState<Blob | null>(null);
+  const [processedImage, setProcessedImage] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState('');
-  
-  const videoRef = useRef(null);
-  const canvasRef = useRef(null);
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Эффект для подключения стрима к видео
   useEffect(() => {
@@ -83,7 +85,7 @@ export default function AnimeCameraApp() {
       const formData = new FormData();
       formData.append('image', capturedImage, `photo_${Date.now()}.jpg`);
 
-      const response = await fetch('http://localhost:8080/upload', {
+      const response = await fetch(`${API_URL}/upload`, {
         method: 'POST',
         body: formData,
       });
